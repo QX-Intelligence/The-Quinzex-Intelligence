@@ -102,6 +102,7 @@ const MontfortSectionsMobile = ({ onScrollToChapter }) => {
             el.style.transform = `translate3d(0, ${y.toFixed(1)}px, 0)`;
             el.style.pointerEvents = isVisible ? 'auto' : 'none';
             el.style.visibility = isVisible ? 'visible' : 'hidden';
+            el.classList.toggle('is-slide-active', isVisible);
             el.style.willChange = isVisible ? 'transform, opacity' : 'auto';
             return isVisible;
         };
@@ -298,262 +299,262 @@ const MontfortSectionsMobile = ({ onScrollToChapter }) => {
                     </div>
 
                     {/* SLIDE 0: HERO */}
-                    <div ref={slide0Ref} className="infracorp-stage-slide slide-hero">
-                        <div className="slide-content-wrap hero-slide-wrap">
-                            <div className="hero-colossal-display-static">
-                                <h1 className="colossal-title">QUINZEX</h1>
-                            </div>
-                            <p className="ic-hero-subtitle">
-                                Where Distributed Systems Meet Applied Intelligence.
-                            </p>
-                            <button
-                                className="ic-btn"
-                                onClick={() => onScrollToChapter?.('WhoWeAre')}
-                            >
-                                <span>EXPLORE WORK</span>
-                                <span className="ic-btn-arrow" aria-hidden="true">
-                                    <svg width="12" height="12" viewBox="0 0 16 16" fill="none">
-                                        <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" strokeWidth="1.65" strokeLinecap="round" strokeLinejoin="round" />
-                                    </svg>
-                                </span>
-                            </button>
-                        </div>
-                    </div>
-
-                    {/* SLIDE 1: WHO WE ARE */}
-                    <div ref={slide1Ref} className="infracorp-stage-slide slide-whoweare">
-                        <div className="slide-content-wrap">
-                            <h2 className="ic-title">
-                                WE BUILD RELIABLE SOFTWARE PLATFORMS FOR GROWING TECHNOLOGY COMPANIES.
-                            </h2>
-                            <p className="ic-desc">
-                                We partner with engineering and product leaders to architect, build, and scale web platforms, cloud infrastructure, and machine learning systems.
-                            </p>
-                            <button
-                                className="ic-btn"
-                                onClick={() => onScrollToChapter?.('WhatWeDo')}
-                            >
-                                <span>CAPABILITIES</span>
-                                <span className="ic-btn-arrow" aria-hidden="true">
-                                    <svg width="12" height="12" viewBox="0 0 16 16" fill="none">
-                                        <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" strokeWidth="1.65" strokeLinecap="round" strokeLinejoin="round" />
-                                    </svg>
-                                </span>
-                            </button>
-                        </div>
-                    </div>
-
-                    {/* SLIDE 2: FOUR CAPABILITIES */}
-                    <div ref={slide2Ref} className="infracorp-stage-slide slide-whatwedo">
-                        <div className="slide-content-wrap">
-                            <h2 className="ic-title">
-                                OUR CORE CAPABILITIES.
-                            </h2>
-                            <p className="ic-desc" style={{ maxWidth: '640px' }}>
-                                End-to-end engineering services to design, build, and scale production software.
-                            </p>
-
-                            <div className="ic-split-card-wrap">
-                                <div className="ic-split-card" ref={capCard0Ref}>
-                                    <div>
-                                        <div className="ic-split-card-num">01</div>
-                                        <h3 className="ic-split-card-title">MACHINE LEARNING &amp; DATA</h3>
-                                        <p className="ic-split-card-desc">Production machine learning pipelines, predictive analytics, and automated data workflows built for enterprise reliability.</p>
-                                    </div>
-                                    <div className="ic-split-card-arrow">&rarr;</div>
+                        <div ref={slide0Ref} className="infracorp-stage-slide slide-hero is-slide-active">
+                            <div className="slide-content-wrap hero-slide-wrap">
+                                <div className="hero-colossal-display-static">
+                                    <h1 className="colossal-title">QUINZEX</h1>
                                 </div>
-
-                                <div className="ic-split-card" ref={capCard1Ref}>
-                                    <div>
-                                        <div className="ic-split-card-num">02</div>
-                                        <h3 className="ic-split-card-title">WEB DEVELOPMENT &amp; 3D</h3>
-                                        <p className="ic-split-card-desc">Responsive React and WebGL applications built with clean interfaces, smooth interactions, and fast load times.</p>
-                                    </div>
-                                    <div className="ic-split-card-arrow">&rarr;</div>
-                                </div>
-
-                                <div className="ic-split-card" ref={capCard2Ref}>
-                                    <div>
-                                        <div className="ic-split-card-num">03</div>
-                                        <h3 className="ic-split-card-title">PRODUCT STRATEGY &amp; DESIGN</h3>
-                                        <p className="ic-split-card-desc">Clear visual identities, structured design systems, and product positioning tailored to your market.</p>
-                                    </div>
-                                    <div className="ic-split-card-arrow">&rarr;</div>
-                                </div>
-
-                                <div className="ic-split-card" ref={capCard3Ref}>
-                                    <div>
-                                        <div className="ic-split-card-num">04</div>
-                                        <h3 className="ic-split-card-title">UI/UX &amp; INTERACTION DESIGN</h3>
-                                        <p className="ic-split-card-desc">User-centered interface design backed by wireframing, usability testing, and refined motion.</p>
-                                    </div>
-                                    <div className="ic-split-card-arrow">&rarr;</div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
-                    {/* SLIDE 3: SELECTED WORK */}
-                    <div ref={slide3Ref} className="infracorp-stage-slide slide-work">
-                        <div className="slide-content-wrap">
-                            <div className="ic-work-header-wrap">
-                                <h2 className="ic-title ic-title-work">
-                                    SELECTED CLIENT ENGAGEMENTS.
-                                </h2>
-                                <p className="ic-desc ic-desc-work">
-                                    Production web platforms, data pipelines, and cloud systems delivered for our clients.
+                                <p className="ic-hero-subtitle">
+                                    Where Distributed Systems Meet Applied Intelligence.
                                 </p>
+                                <button
+                                    className="ic-btn"
+                                    onClick={() => onScrollToChapter?.('WhoWeAre')}
+                                >
+                                    <span>EXPLORE WORK</span>
+                                    <span className="ic-btn-arrow" aria-hidden="true">
+                                        <svg width="12" height="12" viewBox="0 0 16 16" fill="none">
+                                            <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" strokeWidth="1.65" strokeLinecap="round" strokeLinejoin="round" />
+                                        </svg>
+                                    </span>
+                                </button>
                             </div>
-                            <div className="ic-project-track-wrap">
-                                <div className="ic-project-track" ref={projectCarouselRef}>
-                                    <div className="ic-bento-block">
-                                        <Link to="/project/brunst-studios" className="ic-bento-card ic-bento-large">
-                                            <div className="ic-bento-content">
-                                                <h3 className="ic-bento-title">Brunst Studios</h3>
-                                                <p className="ic-bento-tags">Creative Agency • Next.js • Turbopack</p>
-                                            </div>
-                                            <div className="ic-bento-icon">&rarr;</div>
-                                        </Link>
+                        </div>
 
-                                        <Link to="/project/nova-analytics" className="ic-bento-card ic-bento-small">
-                                            <div className="ic-bento-content">
-                                                <h3 className="ic-bento-title">Nova Analytics</h3>
-                                                <p className="ic-bento-tags">Data &amp; ML • Python • Vue</p>
-                                            </div>
-                                            <div className="ic-bento-icon">&rarr;</div>
-                                        </Link>
+                        {/* SLIDE 1: WHO WE ARE */}
+                        <div ref={slide1Ref} className="infracorp-stage-slide slide-whoweare">
+                            <div className="slide-content-wrap">
+                                <h2 className="ic-title">
+                                    WE BUILD RELIABLE SOFTWARE PLATFORMS FOR GROWING TECHNOLOGY COMPANIES.
+                                </h2>
+                                <p className="ic-desc">
+                                    We partner with engineering and product leaders to architect, build, and scale web platforms, cloud infrastructure, and machine learning systems.
+                                </p>
+                                <button
+                                    className="ic-btn"
+                                    onClick={() => onScrollToChapter?.('WhatWeDo')}
+                                >
+                                    <span>CAPABILITIES</span>
+                                    <span className="ic-btn-arrow" aria-hidden="true">
+                                        <svg width="12" height="12" viewBox="0 0 16 16" fill="none">
+                                            <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" strokeWidth="1.65" strokeLinecap="round" strokeLinejoin="round" />
+                                        </svg>
+                                    </span>
+                                </button>
+                            </div>
+                        </div>
 
-                                        <Link to="/project/career-vedha" className="ic-bento-card ic-bento-small">
-                                            <div className="ic-bento-content">
-                                                <h3 className="ic-bento-title">CareerVedha</h3>
-                                                <p className="ic-bento-tags">EdTech • Next.js • WebSockets</p>
-                                            </div>
-                                            <div className="ic-bento-icon">&rarr;</div>
-                                        </Link>
+                        {/* SLIDE 2: FOUR CAPABILITIES */}
+                        <div ref={slide2Ref} className="infracorp-stage-slide slide-whatwedo">
+                            <div className="slide-content-wrap">
+                                <h2 className="ic-title">
+                                    OUR CORE CAPABILITIES.
+                                </h2>
+                                <p className="ic-desc" style={{ maxWidth: '640px' }}>
+                                    End-to-end engineering services to design, build, and scale production software.
+                                </p>
 
-                                        <Link to="/project/mh-marble" className="ic-bento-card ic-bento-large">
-                                            <div className="ic-bento-content">
-                                                <h3 className="ic-bento-title">MH Marble</h3>
-                                                <p className="ic-bento-tags">E-Commerce • React • WebGL</p>
-                                            </div>
-                                            <div className="ic-bento-icon">&rarr;</div>
-                                        </Link>
+                                <div className="ic-split-card-wrap">
+                                    <div className="ic-split-card" ref={capCard0Ref}>
+                                        <div>
+                                            <div className="ic-split-card-num">01</div>
+                                            <h3 className="ic-split-card-title">MACHINE LEARNING &amp; DATA</h3>
+                                            <p className="ic-split-card-desc">Production machine learning pipelines, predictive analytics, and automated data workflows built for enterprise reliability.</p>
+                                        </div>
+                                        <div className="ic-split-card-arrow">&rarr;</div>
                                     </div>
 
-                                    <div className="ic-bento-block-narrow">
-                                        <Link to="/project/nexus" className="ic-bento-card ic-bento-large">
-                                            <div className="ic-bento-content">
-                                                <h3 className="ic-bento-title">Nexus Platform</h3>
-                                                <p className="ic-bento-tags">Messaging • Node.js • Redis</p>
-                                            </div>
-                                            <div className="ic-bento-icon">&rarr;</div>
-                                        </Link>
+                                    <div className="ic-split-card" ref={capCard1Ref}>
+                                        <div>
+                                            <div className="ic-split-card-num">02</div>
+                                            <h3 className="ic-split-card-title">WEB DEVELOPMENT &amp; 3D</h3>
+                                            <p className="ic-split-card-desc">Responsive React and WebGL applications built with clean interfaces, smooth interactions, and fast load times.</p>
+                                        </div>
+                                        <div className="ic-split-card-arrow">&rarr;</div>
+                                    </div>
 
-                                        <Link to="/project/hrms" className="ic-bento-card ic-bento-large">
-                                            <div className="ic-bento-content">
-                                                <h3 className="ic-bento-title">HRMS Platform</h3>
-                                                <p className="ic-bento-tags">Enterprise • Java • Spring Boot</p>
-                                            </div>
-                                            <div className="ic-bento-icon">&rarr;</div>
-                                        </Link>
+                                    <div className="ic-split-card" ref={capCard2Ref}>
+                                        <div>
+                                            <div className="ic-split-card-num">03</div>
+                                            <h3 className="ic-split-card-title">PRODUCT STRATEGY &amp; DESIGN</h3>
+                                            <p className="ic-split-card-desc">Clear visual identities, structured design systems, and product positioning tailored to your market.</p>
+                                        </div>
+                                        <div className="ic-split-card-arrow">&rarr;</div>
+                                    </div>
+
+                                    <div className="ic-split-card" ref={capCard3Ref}>
+                                        <div>
+                                            <div className="ic-split-card-num">04</div>
+                                            <h3 className="ic-split-card-title">UI/UX &amp; INTERACTION DESIGN</h3>
+                                            <p className="ic-split-card-desc">User-centered interface design backed by wireframing, usability testing, and refined motion.</p>
+                                        </div>
+                                        <div className="ic-split-card-arrow">&rarr;</div>
                                     </div>
                                 </div>
                             </div>
                         </div>
-                    </div>
 
-                    {/* SLIDE 4: OUR TEAM */}
-                    <div ref={slide4Ref} className="infracorp-stage-slide slide-collective">
-                        <div className="slide-content-wrap">
-                            <h2 className="ic-title">
-                                THE CORE TEAM BEHIND QUINZEX.
-                            </h2>
-                            <p className="ic-desc" style={{ maxWidth: '640px' }}>
-                                Principal engineers specializing in full-stack architecture, machine learning systems, distributed backends, and cloud infrastructure.
-                            </p>
+                        {/* SLIDE 3: SELECTED WORK */}
+                        <div ref={slide3Ref} className="infracorp-stage-slide slide-work">
+                            <div className="slide-content-wrap">
+                                <div className="ic-work-header-wrap">
+                                    <h2 className="ic-title ic-title-work">
+                                        SELECTED CLIENT ENGAGEMENTS.
+                                    </h2>
+                                    <p className="ic-desc ic-desc-work">
+                                        Production web platforms, data pipelines, and cloud systems delivered for our clients.
+                                    </p>
+                                </div>
+                                <div className="ic-project-track-wrap">
+                                    <div className="ic-project-track" ref={projectCarouselRef}>
+                                        <div className="ic-bento-block">
+                                            <Link to="/project/brunst-studios" className="ic-bento-card ic-bento-large">
+                                                <div className="ic-bento-content">
+                                                    <h3 className="ic-bento-title">Brunst Studios</h3>
+                                                    <p className="ic-bento-tags">Creative Agency • Next.js • Turbopack</p>
+                                                </div>
+                                                <div className="ic-bento-icon">&rarr;</div>
+                                            </Link>
 
-                            <div className="ic-team-parallax-wrap">
-                                <Link to="/member/chaitanya-kumar" className="ic-team-parallax-card" ref={teamCard0Ref}>
-                                    <div className="ic-team-card-top">
-                                        <div className="ic-team-monogram">C</div>
-                                        <span className="ic-team-arrow">&rarr;</span>
-                                    </div>
-                                    <div className="ic-team-content">
-                                        <h3 className="ic-team-name">CHAITANYA KUMAR</h3>
-                                        <div className="ic-team-role">Full Stack Developer</div>
-                                        <p className="ic-team-desc">
-                                            Specializing in MERN Stack, Next.js, and bespoke UI architecture. Transforming design systems into scalable, high-performance web applications.
-                                        </p>
-                                    </div>
-                                    <div className="ic-team-action">
-                                        <span className="ic-team-view-profile">Full Profile &rarr;</span>
-                                    </div>
-                                </Link>
+                                            <Link to="/project/nova-analytics" className="ic-bento-card ic-bento-small">
+                                                <div className="ic-bento-content">
+                                                    <h3 className="ic-bento-title">Nova Analytics</h3>
+                                                    <p className="ic-bento-tags">Data &amp; ML • Python • Vue</p>
+                                                </div>
+                                                <div className="ic-bento-icon">&rarr;</div>
+                                            </Link>
 
-                                <Link to="/member/sri-sai-praveen" className="ic-team-parallax-card" ref={teamCard1Ref}>
-                                    <div className="ic-team-card-top">
-                                        <div className="ic-team-monogram">K</div>
-                                        <span className="ic-team-arrow">&rarr;</span>
-                                    </div>
-                                    <div className="ic-team-content">
-                                        <h3 className="ic-team-name">KATTA SRI SAI PRAVEEN</h3>
-                                        <div className="ic-team-role">Backend, ML &amp; Data Engineer</div>
-                                        <p className="ic-team-desc">
-                                            Python, Django/Flask microservices, machine learning, and computer vision engineer building resilient APIs and enterprise data pipelines.
-                                        </p>
-                                    </div>
-                                    <div className="ic-team-action">
-                                        <span className="ic-team-view-profile">Full Profile &rarr;</span>
-                                    </div>
-                                </Link>
+                                            <Link to="/project/career-vedha" className="ic-bento-card ic-bento-small">
+                                                <div className="ic-bento-content">
+                                                    <h3 className="ic-bento-title">CareerVedha</h3>
+                                                    <p className="ic-bento-tags">EdTech • Next.js • WebSockets</p>
+                                                </div>
+                                                <div className="ic-bento-icon">&rarr;</div>
+                                            </Link>
 
-                                <Link to="/member/akhil-malisetty" className="ic-team-parallax-card" ref={teamCard2Ref}>
-                                    <div className="ic-team-card-top">
-                                        <div className="ic-team-monogram">A</div>
-                                        <span className="ic-team-arrow">&rarr;</span>
-                                    </div>
-                                    <div className="ic-team-content">
-                                        <h3 className="ic-team-name">AKHIL MALISETTY</h3>
-                                        <div className="ic-team-role">Backend Engineer</div>
-                                        <p className="ic-team-desc">
-                                            Java, Spring Boot/Cloud/Security, Hibernate, Microservices, Apache Kafka, Redis, WebSockets, and payment gateway engineer.
-                                        </p>
-                                    </div>
-                                    <div className="ic-team-action">
-                                        <span className="ic-team-view-profile">Full Profile &rarr;</span>
-                                    </div>
-                                </Link>
+                                            <Link to="/project/mh-marble" className="ic-bento-card ic-bento-large">
+                                                <div className="ic-bento-content">
+                                                    <h3 className="ic-bento-title">MH Marble</h3>
+                                                    <p className="ic-bento-tags">E-Commerce • React • WebGL</p>
+                                                </div>
+                                                <div className="ic-bento-icon">&rarr;</div>
+                                            </Link>
+                                        </div>
 
-                                <Link to="/member/siva-chandrasekhar" className="ic-team-parallax-card" ref={teamCard3Ref}>
-                                    <div className="ic-team-card-top">
-                                        <div className="ic-team-monogram">S</div>
-                                        <span className="ic-team-arrow">&rarr;</span>
+                                        <div className="ic-bento-block-narrow">
+                                            <Link to="/project/nexus" className="ic-bento-card ic-bento-large">
+                                                <div className="ic-bento-content">
+                                                    <h3 className="ic-bento-title">Nexus Platform</h3>
+                                                    <p className="ic-bento-tags">Messaging • Node.js • Redis</p>
+                                                </div>
+                                                <div className="ic-bento-icon">&rarr;</div>
+                                            </Link>
+
+                                            <Link to="/project/hrms" className="ic-bento-card ic-bento-large">
+                                                <div className="ic-bento-content">
+                                                    <h3 className="ic-bento-title">HRMS Platform</h3>
+                                                    <p className="ic-bento-tags">Enterprise • Java • Spring Boot</p>
+                                                </div>
+                                                <div className="ic-bento-icon">&rarr;</div>
+                                            </Link>
+                                        </div>
                                     </div>
-                                    <div className="ic-team-content">
-                                        <h3 className="ic-team-name">SIVA CHANDRASEKHAR JAVVADI</h3>
-                                        <div className="ic-team-role">Cloud &amp; DevOps Engineer</div>
-                                        <p className="ic-team-desc">
-                                            Linux, AWS, Kubernetes, Docker, Terraform, and Jenkins engineer automating CI/CD, security scanning, and Prometheus + Grafana observability.
-                                        </p>
-                                    </div>
-                                    <div className="ic-team-action">
-                                        <span className="ic-team-view-profile">Full Profile &rarr;</span>
-                                    </div>
-                                </Link>
+                                </div>
                             </div>
                         </div>
-                    </div>
 
-                    {/* SLIDE 5: DIRECT INQUIRY & CONTACT FORM */}
-                    <div ref={slide5Ref} className="infracorp-stage-slide slide-contact">
-                        <div className="slide-content-wrap">
-                            <MontfortContact />
+                        {/* SLIDE 4: OUR TEAM */}
+                        <div ref={slide4Ref} className="infracorp-stage-slide slide-collective">
+                            <div className="slide-content-wrap">
+                                <h2 className="ic-title">
+                                    THE CORE TEAM BEHIND QUINZEX.
+                                </h2>
+                                <p className="ic-desc" style={{ maxWidth: '640px' }}>
+                                    Principal engineers specializing in full-stack architecture, machine learning systems, distributed backends, and cloud infrastructure.
+                                </p>
+
+                                <div className="ic-team-parallax-wrap">
+                                    <Link to="/member/chaitanya-kumar" className="ic-team-parallax-card" ref={teamCard0Ref}>
+                                        <div className="ic-team-card-top">
+                                            <div className="ic-team-monogram">C</div>
+                                            <span className="ic-team-arrow">&rarr;</span>
+                                        </div>
+                                        <div className="ic-team-content">
+                                            <h3 className="ic-team-name">CHAITANYA KUMAR</h3>
+                                            <div className="ic-team-role">Full Stack Developer</div>
+                                            <p className="ic-team-desc">
+                                                Specializing in MERN Stack, Next.js, and bespoke UI architecture. Transforming design systems into scalable, high-performance web applications.
+                                            </p>
+                                        </div>
+                                        <div className="ic-team-action">
+                                            <span className="ic-team-view-profile">Full Profile &rarr;</span>
+                                        </div>
+                                    </Link>
+
+                                    <Link to="/member/sri-sai-praveen" className="ic-team-parallax-card" ref={teamCard1Ref}>
+                                        <div className="ic-team-card-top">
+                                            <div className="ic-team-monogram">K</div>
+                                            <span className="ic-team-arrow">&rarr;</span>
+                                        </div>
+                                        <div className="ic-team-content">
+                                            <h3 className="ic-team-name">KATTA SRI SAI PRAVEEN</h3>
+                                            <div className="ic-team-role">Backend, ML &amp; Data Engineer</div>
+                                            <p className="ic-team-desc">
+                                                Python, Django/Flask microservices, machine learning, and computer vision engineer building resilient APIs and enterprise data pipelines.
+                                            </p>
+                                        </div>
+                                        <div className="ic-team-action">
+                                            <span className="ic-team-view-profile">Full Profile &rarr;</span>
+                                        </div>
+                                    </Link>
+
+                                    <Link to="/member/akhil-malisetty" className="ic-team-parallax-card" ref={teamCard2Ref}>
+                                        <div className="ic-team-card-top">
+                                            <div className="ic-team-monogram">A</div>
+                                            <span className="ic-team-arrow">&rarr;</span>
+                                        </div>
+                                        <div className="ic-team-content">
+                                            <h3 className="ic-team-name">AKHIL MALISETTY</h3>
+                                            <div className="ic-team-role">Backend Engineer</div>
+                                            <p className="ic-team-desc">
+                                                Java, Spring Boot/Cloud/Security, Hibernate, Microservices, Apache Kafka, Redis, WebSockets, and payment gateway engineer.
+                                            </p>
+                                        </div>
+                                        <div className="ic-team-action">
+                                            <span className="ic-team-view-profile">Full Profile &rarr;</span>
+                                        </div>
+                                    </Link>
+
+                                    <Link to="/member/siva-chandrasekhar" className="ic-team-parallax-card" ref={teamCard3Ref}>
+                                        <div className="ic-team-card-top">
+                                            <div className="ic-team-monogram">S</div>
+                                            <span className="ic-team-arrow">&rarr;</span>
+                                        </div>
+                                        <div className="ic-team-content">
+                                            <h3 className="ic-team-name">SIVA CHANDRASEKHAR JAVVADI</h3>
+                                            <div className="ic-team-role">Cloud &amp; DevOps Engineer</div>
+                                            <p className="ic-team-desc">
+                                                Linux, AWS, Kubernetes, Docker, Terraform, and Jenkins engineer automating CI/CD, security scanning, and Prometheus + Grafana observability.
+                                            </p>
+                                        </div>
+                                        <div className="ic-team-action">
+                                            <span className="ic-team-view-profile">Full Profile &rarr;</span>
+                                        </div>
+                                    </Link>
+                                </div>
+                            </div>
+                        </div>
+
+                        {/* SLIDE 5: DIRECT INQUIRY & CONTACT FORM */}
+                        <div ref={slide5Ref} className="infracorp-stage-slide slide-contact">
+                            <div className="slide-content-wrap">
+                                <MontfortContact />
+                            </div>
                         </div>
                     </div>
                 </div>
-            </div>
 
-            <MontfortFooter onScrollToChapter={onScrollToChapter} />
+                <MontfortFooter onScrollToChapter={onScrollToChapter} />
         </main>
     );
 };

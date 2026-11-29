@@ -76,81 +76,82 @@ function App() {
             });
             lenisRef.current = lenis;
 
-                const raf = (time) => {
-                    lenis.raf(time);
-                    lenisRafId = requestAnimationFrame(raf);
-                };
+            const raf = (time) => {
+                lenis.raf(time);
                 lenisRafId = requestAnimationFrame(raf);
-            } else {
+            };
+            lenisRafId = requestAnimationFrame(raf);
+        } else {
+            lenisRef.current = null;
+        }
+
+        // Cache DOM nodes for scroll chapter & footer tracking
+        const chapterIds = ['Sustainability', 'GlobalConnectivity', 'WhatWeDo', 'WhoWeAre'];
+        const footerEl = document.querySelector('.ic-creative-footer');
+        const chapterEls = chapterIds
+            .map(id => ({ id, el: document.getElementById(id) }))
+            .filter(item => item.el);
+
+        let ticking = false;
+        let scrollRafId = null;
+        let footerCovered = false;
+        const handleScroll = () => {
+            if (ticking) return;
+            ticking = true;
+            scrollRafId = requestAnimationFrame(() => {
+                const winH = window.innerHeight;
+                if (footerEl) {
+                    const fRect = footerEl.getBoundingClientRect();
+                    const nextInFooter = fRect.top < winH * 0.75;
+                    setIsInFooter(prev => (prev === nextInFooter ? prev : nextInFooter));
+
+                    // Pause WebGL ticker completely while the solid footer fills the entire viewport
+                    const isCovered = fRect.top <= 0;
+                    if (isCovered !== footerCovered) {
+                        footerCovered = isCovered;
+                        const ticker = window.MontfortApp?.core?.ticker;
+                        if (ticker) {
+                            if (isCovered) ticker.pause();
+                            else ticker.play();
+                        }
+                    }
+                } else {
+                    setIsInFooter(prev => (prev ? false : prev));
+                    if (footerCovered) {
+                        footerCovered = false;
+                        window.MontfortApp?.core?.ticker?.play();
+                    }
+                }
+
+                // Active Chapter detection matching section IDs on homepage
+                const threshold = winH * 0.5;
+                let found = 'WhoWeAre';
+                for (let i = 0; i < chapterEls.length; i++) {
+                    const rect = chapterEls[i].el.getBoundingClientRect();
+                    if (rect.top <= threshold) {
+                        found = chapterEls[i].id;
+                        break;
+                    }
+                }
+                setActiveChapter(prev => (prev === found ? prev : found));
+                ticking = false;
+            });
+        };
+
+        window.addEventListener('scroll', handleScroll, { passive: true });
+        handleScroll();
+
+        return () => {
+            window.removeEventListener('scroll', handleScroll);
+            if (scrollRafId) cancelAnimationFrame(scrollRafId);
+            if (footerCovered) window.MontfortApp?.core?.ticker?.play();
+            if (lenisRafId) cancelAnimationFrame(lenisRafId);
+            if (lenis) {
+                lenis.destroy();
                 lenisRef.current = null;
             }
-
-            // Cache DOM nodes for scroll chapter & footer tracking
-            const chapterIds = ['Sustainability', 'GlobalConnectivity', 'WhatWeDo', 'WhoWeAre'];
-            const footerEl = document.querySelector('.ic-creative-footer');
-            const chapterEls = chapterIds
-                .map(id => ({ id, el: document.getElementById(id) }))
-                .filter(item => item.el);
-
-            let ticking = false;
-            let scrollRafId = null;
-            let footerCovered = false;
-            const handleScroll = () => {
-                if (ticking) return;
-                ticking = true;
-                scrollRafId = requestAnimationFrame(() => {
-                    const winH = window.innerHeight;
-                    if (footerEl) {
-                        const fRect = footerEl.getBoundingClientRect();
-                        const nextInFooter = fRect.top < winH * 0.75;
-                        setIsInFooter(prev => (prev === nextInFooter ? prev : nextInFooter));
-
-                        // Pause WebGL ticker completely while the solid footer fills the entire viewport
-                        const isCovered = fRect.top <= 0;
-                        if (isCovered !== footerCovered) {
-                            footerCovered = isCovered;
-                            const ticker = window.MontfortApp?.core?.ticker;
-                            if (ticker) {
-                                if (isCovered) ticker.pause();
-                                else ticker.play();
-                            }
-                        }
-                    } else {
-                        setIsInFooter(prev => (prev ? false : prev));
-                        if (footerCovered) {
-                            footerCovered = false;
-                            window.MontfortApp?.core?.ticker?.play();
-                        }
-                    }
-
-                    // Active Chapter detection matching section IDs on homepage
-                    const threshold = winH * 0.5;
-                    for (let i = 0; i < chapterEls.length; i++) {
-                        const rect = chapterEls[i].el.getBoundingClientRect();
-                        if (rect.top <= threshold) {
-                            const found = chapterEls[i].id;
-                            setActiveChapter(prev => (prev === found ? prev : found));
-                            break;
-                        }
-                    }
-                    ticking = false;
-                });
-            };
-
-            window.addEventListener('scroll', handleScroll, { passive: true });
-            handleScroll();
-
-            return () => {
-                window.removeEventListener('scroll', handleScroll);
-                if (scrollRafId) cancelAnimationFrame(scrollRafId);
-                if (footerCovered) window.MontfortApp?.core?.ticker?.play();
-                if (lenisRafId) cancelAnimationFrame(lenisRafId);
-                if (lenis) {
-                    lenis.destroy();
-                    lenisRef.current = null;
-                }
-            };
-        }, [currentPath]);
+        };
+    }, [currentPath]);
 
     // Smooth Scroll Navigation Handler
     const scrollToTarget = (targetId) => {

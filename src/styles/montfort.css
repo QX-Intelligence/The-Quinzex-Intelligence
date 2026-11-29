@@ -509,6 +509,12 @@ body {
     will-change: transform, opacity;
 }
 
+.infracorp-sticky-stage .infracorp-stage-slide:not(.is-slide-active),
+.infracorp-sticky-stage .infracorp-stage-slide:not(.is-slide-active) * {
+    pointer-events: none !important;
+    visibility: hidden !important;
+}
+
 .slide-content-wrap {
     display: flex;
     flex-direction: column;
