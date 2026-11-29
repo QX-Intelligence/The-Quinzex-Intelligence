@@ -2,12 +2,18 @@ import React, { useEffect, useRef } from 'react';
 import MontfortContact from './MontfortContact';
 import MontfortFooter from './MontfortFooter';
 import Link from './Link';
+import { projectsList } from '../data/projects';
+
+const CF_CARD_COUNT = projectsList.length;
 
 const MontfortSectionsDesktop = ({ onScrollToChapter }) => {
     const trackRef = useRef(null);
     const stageRef = useRef(null);
     const scrollPromptRef = useRef(null);
-    const projectCarouselRef = useRef(null);
+    const cfCardRefs = useRef([]);
+    const cfDotRefs = useRef([]);
+    const cfCounterRef = useRef(null);
+    const cfNavRef = useRef(null);
 
     // 1-to-4 Split Animation Refs
     const capCard0Ref = useRef(null);
@@ -32,14 +38,98 @@ const MontfortSectionsDesktop = ({ onScrollToChapter }) => {
     useEffect(() => {
         let ticking = false;
         let rafId = null;
+        let cfTweenId = null;
         let lastScrollY = -1;
+
+        const cfState = {
+            currentFocus: 0,
+            targetFocus: null,
+            scrollOriginY: null,
+            lastSpread: 1,
+        };
+
+        const applyCoverflow = (focusVal, fanSpread = 1) => {
+            cfState.currentFocus = focusVal;
+            cfState.lastSpread = fanSpread;
+
+            const nearest = Math.max(0, Math.min(CF_CARD_COUNT - 1, Math.round(focusVal)));
+            if (cfCounterRef.current) {
+                cfCounterRef.current.textContent = `${String(nearest + 1).padStart(2, '0')} / ${String(CF_CARD_COUNT).padStart(2, '0')}`;
+            }
+
+            projectsList.forEach((_, idx) => {
+                const card = cfCardRefs.current[idx];
+                const dot = cfDotRefs.current[idx];
+                const rawDist = idx - focusVal;
+                const absD = Math.abs(rawDist);
+                const sign = rawDist < 0 ? -1 : 1;
+
+                if (dot) {
+                    dot.classList.toggle('is-active', idx === nearest);
+                }
+                if (!card) return;
+
+                if (absD > 2.6) {
+                    card.style.opacity = '0';
+                    card.style.pointerEvents = 'none';
+                    card.style.visibility = 'hidden';
+                    return;
+                }
+
+                const spreadX = (absD <= 1 ? absD * 378 : 378 + (absD - 1) * 235) * fanSpread;
+                const x = sign * spreadX;
+                const y = absD * 8 + (1 - fanSpread) * 28;
+                const z = -Math.min(absD, 3) * 185;
+                const rotY = -Math.max(-46, Math.min(46, rawDist * 36 * fanSpread));
+                const scale = Math.max(0.66, 1 - absD * 0.15);
+                const opacity = Math.max(0, 1 - absD * 0.36);
+
+                card.classList.toggle('is-active', absD < 0.45);
+                card.style.opacity = opacity.toFixed(3);
+                card.style.visibility = opacity > 0.02 ? 'visible' : 'hidden';
+                card.style.pointerEvents = absD < 2.2 ? 'auto' : 'none';
+                card.style.zIndex = String(Math.round(50 - absD * 10));
+                card.style.transform = `translate3d(calc(-50% + ${x.toFixed(1)}px), calc(-50% + ${y.toFixed(1)}px), ${z.toFixed(1)}px) rotateY(${rotY.toFixed(2)}deg) scale(${scale.toFixed(3)})`;
+            });
+        };
+
+        const tweenCoverflowTo = (nextTarget) => {
+            const clamped = Math.max(0, Math.min(CF_CARD_COUNT - 1, nextTarget));
+            cfState.targetFocus = clamped;
+            cfState.scrollOriginY = window.scrollY || window.pageYOffset || 0;
+            if (cfTweenId) cancelAnimationFrame(cfTweenId);
+
+            const step = () => {
+                if (cfState.targetFocus === null) return;
+                const diff = cfState.targetFocus - cfState.currentFocus;
+                if (Math.abs(diff) < 0.004) {
+                    applyCoverflow(cfState.targetFocus, cfState.lastSpread);
+                    return;
+                }
+                applyCoverflow(cfState.currentFocus + diff * 0.16, cfState.lastSpread);
+                cfTweenId = requestAnimationFrame(step);
+            };
+            cfTweenId = requestAnimationFrame(step);
+        };
+
+        cfNavRef.current = {
+            goTo: (idx) => {
+                const wrapped = ((idx % CF_CARD_COUNT) + CF_CARD_COUNT) % CF_CARD_COUNT;
+                tweenCoverflowTo(wrapped);
+            },
+            step: (delta) => {
+                const base = cfState.targetFocus !== null ? Math.round(cfState.targetFocus) : Math.round(cfState.currentFocus);
+                const next = ((base + delta) % CF_CARD_COUNT + CF_CARD_COUNT) % CF_CARD_COUNT;
+                tweenCoverflowTo(next);
+            },
+            getNearest: () => Math.max(0, Math.min(CF_CARD_COUNT - 1, Math.round(cfState.currentFocus))),
+        };
 
         const metrics = {
             windowHeight: window.innerHeight,
             trackTop: 0,
             trackHeight: 1,
             scrollDist: 1,
-            projectMaxScrollX: 0,
         };
 
         const measureMetrics = () => {
@@ -51,11 +141,6 @@ const MontfortSectionsDesktop = ({ onScrollToChapter }) => {
                 metrics.trackTop = rect.top + scrollY;
                 metrics.trackHeight = trackRef.current.offsetHeight;
                 metrics.scrollDist = Math.max(1, metrics.trackHeight - metrics.windowHeight);
-            }
-
-            if (projectCarouselRef.current) {
-                const el = projectCarouselRef.current;
-                metrics.projectMaxScrollX = Math.max(0, el.scrollWidth - el.clientWidth);
             }
         };
 
@@ -119,7 +204,7 @@ const MontfortSectionsDesktop = ({ onScrollToChapter }) => {
             if (!force && scrollY === lastScrollY) return;
             lastScrollY = scrollY;
 
-            const { windowHeight, trackTop, trackHeight, scrollDist, projectMaxScrollX } = metrics;
+            const { windowHeight, trackTop, trackHeight, scrollDist } = metrics;
             const rectTop = trackTop - scrollY;
             const rectBottom = rectTop + trackHeight;
             const p = Math.max(0, Math.min(1, -rectTop / scrollDist));
@@ -171,22 +256,28 @@ const MontfortSectionsDesktop = ({ onScrollToChapter }) => {
                 }
             }
 
-            // Projects (Slide 3): horizontal carousel scroll
-            if (projectCarouselRef.current) {
-                const startP = 0.54;
-                const endP = 0.70;
-                let progress = 0;
+            // Projects (Slide 3): 3D Perspective Coverflow scroll + fan entrance
+            if (slide3Ref.current) {
+                if (cfState.targetFocus !== null && cfState.scrollOriginY !== null && Math.abs(scrollY - cfState.scrollOriginY) > 8) {
+                    cfState.targetFocus = null;
+                    cfState.scrollOriginY = null;
+                }
 
-                if (p <= startP) progress = 0;
-                else if (p >= endP) progress = 1;
-                else progress = (p - startP) / (endP - startP);
+                const enterP = p <= 0.51 ? 0 : p >= 0.56 ? 1 : (p - 0.51) / 0.05;
+                const enterEase = 1 - Math.pow(1 - enterP, 3);
+                const fanSpread = 0.35 + 0.65 * enterEase;
+                const scrollP = p <= 0.55 ? 0 : p >= 0.72 ? 1 : (p - 0.55) / 0.17;
+                const combinedKey = enterEase + scrollP;
 
-                if (force || (slide3Visible && progress !== lastProjectProgress) || (lastProjectProgress !== progress && (progress === 0 || progress === 1))) {
-                    lastProjectProgress = progress;
-                    if (projectMaxScrollX > 0) {
-                        projectCarouselRef.current.scrollLeft = projectMaxScrollX * progress;
-                    }
-                    if (force) projectCarouselRef.current.style.transform = '';
+                if (
+                    cfState.targetFocus === null &&
+                    (force || (slide3Visible && combinedKey !== lastProjectProgress) || (lastProjectProgress !== combinedKey && (scrollP === 0 || scrollP === 1 || enterP === 0 || enterP === 1)))
+                ) {
+                    lastProjectProgress = combinedKey;
+                    const focusVal = scrollP * (CF_CARD_COUNT - 1);
+                    applyCoverflow(focusVal, fanSpread);
+                } else if (cfState.targetFocus !== null && Math.abs(fanSpread - cfState.lastSpread) > 0.005) {
+                    applyCoverflow(cfState.currentFocus, fanSpread);
                 }
             }
 
@@ -230,7 +321,6 @@ const MontfortSectionsDesktop = ({ onScrollToChapter }) => {
         if (typeof ResizeObserver !== 'undefined') {
             resizeObs = new ResizeObserver(onResize);
             if (trackRef.current) resizeObs.observe(trackRef.current);
-            if (projectCarouselRef.current) resizeObs.observe(projectCarouselRef.current);
         }
 
         measureMetrics();
@@ -243,6 +333,7 @@ const MontfortSectionsDesktop = ({ onScrollToChapter }) => {
             window.removeEventListener('scroll', onScroll);
             window.removeEventListener('resize', onResize);
             if (rafId) cancelAnimationFrame(rafId);
+            if (cfTweenId) cancelAnimationFrame(cfTweenId);
             resizeObs?.disconnect();
         };
     }, []);
@@ -281,14 +372,18 @@ const MontfortSectionsDesktop = ({ onScrollToChapter }) => {
                                 <h1 className="colossal-title">QUINZEX</h1>
                             </div>
                             <p className="ic-hero-subtitle">
-                                Software Engineering, Cloud Architecture &amp; Digital Products.
+                                Where Distributed Systems Meet Applied Intelligence.
                             </p>
                             <button
                                 className="ic-btn"
                                 onClick={() => onScrollToChapter?.('WhoWeAre')}
                             >
-                                <span>EXPLORE OUR WORK</span>
-                                <span className="ic-btn-arrow">↗</span>
+                                <span>EXPLORE WORK</span>
+                                <span className="ic-btn-arrow" aria-hidden="true">
+                                    <svg width="13" height="13" viewBox="0 0 16 16" fill="none">
+                                        <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" strokeWidth="1.65" strokeLinecap="round" strokeLinejoin="round" />
+                                    </svg>
+                                </span>
                             </button>
                         </div>
                     </div>
@@ -300,14 +395,18 @@ const MontfortSectionsDesktop = ({ onScrollToChapter }) => {
                                 WE BUILD RELIABLE SOFTWARE PLATFORMS FOR GROWING TECHNOLOGY COMPANIES.
                             </h2>
                             <p className="ic-desc">
-                                We partner with engineering and product teams to design, build, and scale web applications, cloud infrastructure, and practical AI integrations.
+                                We partner with engineering and product leaders to architect, build, and scale web platforms, cloud infrastructure, and machine learning systems.
                             </p>
                             <button
                                 className="ic-btn"
                                 onClick={() => onScrollToChapter?.('WhatWeDo')}
                             >
-                                <span>OUR CAPABILITIES</span>
-                                <span className="ic-btn-arrow">↗</span>
+                                <span>CAPABILITIES</span>
+                                <span className="ic-btn-arrow" aria-hidden="true">
+                                    <svg width="13" height="13" viewBox="0 0 16 16" fill="none">
+                                        <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" strokeWidth="1.65" strokeLinecap="round" strokeLinejoin="round" />
+                                    </svg>
+                                </span>
                             </button>
                         </div>
                     </div>
@@ -326,10 +425,10 @@ const MontfortSectionsDesktop = ({ onScrollToChapter }) => {
                                 <div className="ic-split-card" ref={capCard0Ref}>
                                     <div>
                                         <div className="ic-split-card-num">01</div>
-                                        <h3 className="ic-split-card-title">APPLIED AI &amp; AUTOMATION</h3>
-                                        <p className="ic-split-card-desc">Practical LLM integrations, automated data pipelines, and intelligent workflows built for production reliability.</p>
+                                        <h3 className="ic-split-card-title">MACHINE LEARNING &amp; DATA</h3>
+                                        <p className="ic-split-card-desc">Production machine learning pipelines, predictive analytics, and automated data workflows built for enterprise reliability.</p>
                                     </div>
-                                    <div className="ic-split-card-arrow">↗</div>
+                                    <div className="ic-split-card-arrow">&rarr;</div>
                                 </div>
 
                                 <div className="ic-split-card" ref={capCard1Ref}>
@@ -338,7 +437,7 @@ const MontfortSectionsDesktop = ({ onScrollToChapter }) => {
                                         <h3 className="ic-split-card-title">WEB DEVELOPMENT &amp; 3D</h3>
                                         <p className="ic-split-card-desc">Responsive React and WebGL applications built with clean interfaces, smooth interactions, and fast load times.</p>
                                     </div>
-                                    <div className="ic-split-card-arrow">↗</div>
+                                    <div className="ic-split-card-arrow">&rarr;</div>
                                 </div>
 
                                 <div className="ic-split-card" ref={capCard2Ref}>
@@ -347,7 +446,7 @@ const MontfortSectionsDesktop = ({ onScrollToChapter }) => {
                                         <h3 className="ic-split-card-title">PRODUCT STRATEGY &amp; DESIGN</h3>
                                         <p className="ic-split-card-desc">Clear visual identities, structured design systems, and product positioning tailored to your market.</p>
                                     </div>
-                                    <div className="ic-split-card-arrow">↗</div>
+                                    <div className="ic-split-card-arrow">&rarr;</div>
                                 </div>
 
                                 <div className="ic-split-card" ref={capCard3Ref}>
@@ -356,7 +455,7 @@ const MontfortSectionsDesktop = ({ onScrollToChapter }) => {
                                         <h3 className="ic-split-card-title">UI/UX &amp; INTERACTION DESIGN</h3>
                                         <p className="ic-split-card-desc">User-centered interface design backed by wireframing, usability testing, and refined motion.</p>
                                     </div>
-                                    <div className="ic-split-card-arrow">↗</div>
+                                    <div className="ic-split-card-arrow">&rarr;</div>
                                 </div>
                             </div>
                         </div>
@@ -373,60 +472,101 @@ const MontfortSectionsDesktop = ({ onScrollToChapter }) => {
                                     Production web platforms, data pipelines, and cloud systems delivered for our clients.
                                 </p>
                             </div>
-                            <div className="ic-project-track-wrap">
-                                <div className="ic-project-track" ref={projectCarouselRef}>
-                                    <div className="ic-bento-block">
-                                        <Link to="/project/brunst-studios" className="ic-bento-card ic-bento-large">
-                                            <div className="ic-bento-content">
-                                                <h3 className="ic-bento-title">Brunst Studios</h3>
-                                                <p className="ic-bento-tags">Creative Agency • Next.js • Turbopack</p>
-                                            </div>
-                                            <div className="ic-bento-icon">↗</div>
-                                        </Link>
+                            <div className="ic-coverflow-stage">
+                                {projectsList.map((proj, idx) => (
+                                    <Link
+                                        key={proj.id}
+                                        to={`/project/${proj.id}`}
+                                        className={`ic-cf-card${idx === 0 ? ' is-active' : ''}`}
+                                        ref={(el) => {
+                                            cfCardRefs.current[idx] = el;
+                                        }}
+                                        onClick={(e) => {
+                                            const activeIdx = cfNavRef.current?.getNearest() ?? 0;
+                                            if (idx !== activeIdx) {
+                                                e.preventDefault();
+                                                cfNavRef.current?.goTo(idx);
+                                            }
+                                        }}
+                                    >
+                                        <div className="ic-cf-inner">
+                                            <div className="ic-cf-aura" />
 
-                                        <Link to="/project/nova-analytics" className="ic-bento-card ic-bento-small">
-                                            <div className="ic-bento-content">
-                                                <h3 className="ic-bento-title">Nova Analytics</h3>
-                                                <p className="ic-bento-tags">Data &amp; ML • Python • Vue</p>
+                                            <div className="ic-cf-head">
+                                                <span className="ic-cf-cat">
+                                                    {proj.numId} &bull; {proj.category}
+                                                </span>
+                                                <span className="ic-cf-year">{proj.year}</span>
                                             </div>
-                                            <div className="ic-bento-icon">↗</div>
-                                        </Link>
 
-                                        <Link to="/project/career-vedha" className="ic-bento-card ic-bento-small">
-                                            <div className="ic-bento-content">
-                                                <h3 className="ic-bento-title">CareerVedha</h3>
-                                                <p className="ic-bento-tags">EdTech • Next.js • WebSockets</p>
+                                            <div className="ic-cf-body">
+                                                <h3 className="ic-cf-title">{proj.title}</h3>
+                                                <p className="ic-cf-tagline">{proj.tagline}</p>
                                             </div>
-                                            <div className="ic-bento-icon">↗</div>
-                                        </Link>
 
-                                        <Link to="/project/mh-marble" className="ic-bento-card ic-bento-large">
-                                            <div className="ic-bento-content">
-                                                <h3 className="ic-bento-title">MH Marble</h3>
-                                                <p className="ic-bento-tags">E-Commerce • React • WebGL</p>
+                                            <div className="ic-cf-metrics">
+                                                {proj.results.metrics.map((val, mIdx) => (
+                                                    <div key={mIdx} className="ic-cf-metric-cell">
+                                                        <span className="ic-cf-metric-val">{val}</span>
+                                                        <span className="ic-cf-metric-lbl">{proj.results.labels[mIdx]}</span>
+                                                    </div>
+                                                ))}
                                             </div>
-                                            <div className="ic-bento-icon">↗</div>
-                                        </Link>
-                                    </div>
 
-                                    <div className="ic-bento-block-narrow">
-                                        <Link to="/project/nexus" className="ic-bento-card ic-bento-large">
-                                            <div className="ic-bento-content">
-                                                <h3 className="ic-bento-title">Nexus Platform</h3>
-                                                <p className="ic-bento-tags">Messaging • Node.js • Redis</p>
+                                            <div className="ic-cf-foot">
+                                                <span className="ic-cf-tech">
+                                                    {proj.tech.slice(0, 3).join(' • ')}
+                                                </span>
+                                                <span className="ic-cf-cta">
+                                                    Overview <span aria-hidden="true">&rarr;</span>
+                                                </span>
                                             </div>
-                                            <div className="ic-bento-icon">↗</div>
-                                        </Link>
+                                        </div>
+                                    </Link>
+                                ))}
+                            </div>
 
-                                        <Link to="/project/hrms" className="ic-bento-card ic-bento-large">
-                                            <div className="ic-bento-content">
-                                                <h3 className="ic-bento-title">HRMS Platform</h3>
-                                                <p className="ic-bento-tags">Enterprise • Java • Spring Boot</p>
-                                            </div>
-                                            <div className="ic-bento-icon">↗</div>
-                                        </Link>
-                                    </div>
+                            <div className="ic-cf-controls">
+                                <button
+                                    type="button"
+                                    className="ic-cf-nav-btn"
+                                    aria-label="Previous project"
+                                    onClick={() => cfNavRef.current?.step(-1)}
+                                >
+                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
+                                        <polyline points="15 18 9 12 15 6" />
+                                    </svg>
+                                </button>
+
+                                <div className="ic-cf-dots">
+                                    {projectsList.map((proj, idx) => (
+                                        <button
+                                            key={proj.id}
+                                            type="button"
+                                            className={`ic-cf-dot${idx === 0 ? ' is-active' : ''}`}
+                                            aria-label={`View ${proj.title}`}
+                                            ref={(el) => {
+                                                cfDotRefs.current[idx] = el;
+                                            }}
+                                            onClick={() => cfNavRef.current?.goTo(idx)}
+                                        />
+                                    ))}
                                 </div>
+
+                                <span className="ic-cf-counter" ref={cfCounterRef}>
+                                    01 / {String(CF_CARD_COUNT).padStart(2, '0')}
+                                </span>
+
+                                <button
+                                    type="button"
+                                    className="ic-cf-nav-btn"
+                                    aria-label="Next project"
+                                    onClick={() => cfNavRef.current?.step(1)}
+                                >
+                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
+                                        <polyline points="9 18 15 12 9 6" />
+                                    </svg>
+                                </button>
                             </div>
                         </div>
                     </div>
@@ -438,48 +578,48 @@ const MontfortSectionsDesktop = ({ onScrollToChapter }) => {
                                 THE CORE TEAM BEHIND QUINZEX.
                             </h2>
                             <p className="ic-desc" style={{ maxWidth: '640px' }}>
-                                Dedicated engineers specializing in full-stack architecture, AI workflows, distributed backend, and cloud infrastructure.
+                                Principal engineers specializing in full-stack architecture, machine learning systems, distributed backends, and cloud infrastructure.
                             </p>
 
                             <div className="ic-team-parallax-wrap">
                                 <Link to="/member/chaitanya-kumar" className="ic-team-parallax-card" ref={teamCard0Ref}>
                                     <div className="ic-team-card-top">
                                         <div className="ic-team-monogram">C</div>
-                                        <span className="ic-team-arrow">↗</span>
+                                        <span className="ic-team-arrow">&rarr;</span>
                                     </div>
                                     <div className="ic-team-content">
                                         <h3 className="ic-team-name">CHAITANYA KUMAR</h3>
                                         <div className="ic-team-role">Full Stack Developer</div>
                                         <p className="ic-team-desc">
-                                            Specializing in MERN Stack, Next.js, and luxury UI/UX. Transforming bespoke aesthetics into scalable, high-performance web applications.
+                                            Specializing in MERN Stack, Next.js, and bespoke UI architecture. Transforming design systems into scalable, high-performance web applications.
                                         </p>
                                     </div>
                                     <div className="ic-team-action">
-                                        <span className="ic-team-view-profile">VIEW PROFILE ↗</span>
+                                        <span className="ic-team-view-profile">Full Profile &rarr;</span>
                                     </div>
                                 </Link>
 
                                 <Link to="/member/sri-sai-praveen" className="ic-team-parallax-card" ref={teamCard1Ref}>
                                     <div className="ic-team-card-top">
                                         <div className="ic-team-monogram">K</div>
-                                        <span className="ic-team-arrow">↗</span>
+                                        <span className="ic-team-arrow">&rarr;</span>
                                     </div>
                                     <div className="ic-team-content">
                                         <h3 className="ic-team-name">KATTA SRI SAI PRAVEEN</h3>
-                                        <div className="ic-team-role">Backend, AI &amp; Data Engineer</div>
+                                        <div className="ic-team-role">Backend, ML &amp; Data Engineer</div>
                                         <p className="ic-team-desc">
-                                            Python, Django/Flask microservices, machine learning, computer vision, and LangChain/LangGraph engineer building scalable APIs and AI pipelines.
+                                            Python, Django/Flask microservices, machine learning, and computer vision engineer building resilient APIs and enterprise data pipelines.
                                         </p>
                                     </div>
                                     <div className="ic-team-action">
-                                        <span className="ic-team-view-profile">VIEW PROFILE ↗</span>
+                                        <span className="ic-team-view-profile">Full Profile &rarr;</span>
                                     </div>
                                 </Link>
 
                                 <Link to="/member/akhil-malisetty" className="ic-team-parallax-card" ref={teamCard2Ref}>
                                     <div className="ic-team-card-top">
                                         <div className="ic-team-monogram">A</div>
-                                        <span className="ic-team-arrow">↗</span>
+                                        <span className="ic-team-arrow">&rarr;</span>
                                     </div>
                                     <div className="ic-team-content">
                                         <h3 className="ic-team-name">AKHIL MALISETTY</h3>
@@ -489,14 +629,14 @@ const MontfortSectionsDesktop = ({ onScrollToChapter }) => {
                                         </p>
                                     </div>
                                     <div className="ic-team-action">
-                                        <span className="ic-team-view-profile">VIEW PROFILE ↗</span>
+                                        <span className="ic-team-view-profile">Full Profile &rarr;</span>
                                     </div>
                                 </Link>
 
                                 <Link to="/member/siva-chandrasekhar" className="ic-team-parallax-card" ref={teamCard3Ref}>
                                     <div className="ic-team-card-top">
                                         <div className="ic-team-monogram">S</div>
-                                        <span className="ic-team-arrow">↗</span>
+                                        <span className="ic-team-arrow">&rarr;</span>
                                     </div>
                                     <div className="ic-team-content">
                                         <h3 className="ic-team-name">SIVA CHANDRASEKHAR JAVVADI</h3>
@@ -506,7 +646,7 @@ const MontfortSectionsDesktop = ({ onScrollToChapter }) => {
                                         </p>
                                     </div>
                                     <div className="ic-team-action">
-                                        <span className="ic-team-view-profile">VIEW PROFILE ↗</span>
+                                        <span className="ic-team-view-profile">Full Profile &rarr;</span>
                                     </div>
                                 </Link>
                             </div>

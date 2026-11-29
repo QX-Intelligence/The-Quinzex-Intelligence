@@ -267,7 +267,7 @@ export default function SelectedWorkShowcase() {
                                         {/* Action Links */}
                                         <div className="sw-card-actions">
                                             <Link to={`/project/${project.id}`} className="dock-btn-cta sw-action-btn">
-                                                <span>View Project</span>
+                                                <span>Project Overview</span>
                                                 <span>&rarr;</span>
                                             </Link>
                                             {project.url && (
@@ -277,8 +277,8 @@ export default function SelectedWorkShowcase() {
                                                     rel="noreferrer"
                                                     className="sw-card-live-btn"
                                                 >
-                                                    <span>Live Platform</span>
-                                                    <span>↗</span>
+                                                    <span>Live System</span>
+                                                    <span>&rarr;</span>
                                                 </a>
                                             )}
                                             <button 
@@ -348,13 +348,13 @@ export default function SelectedWorkShowcase() {
 
                                             <div className="sw-bento-actions">
                                                 <Link to={`/project/${project.id}`} className="sw-bento-link-arrow">
-                                                    <span>View Project</span>
+                                                    <span>Project Overview</span>
                                                     <span>&rarr;</span>
                                                 </Link>
                                                 {project.url && (
                                                     <a href={project.url} target="_blank" rel="noreferrer" className="sw-bento-external-link">
-                                                        <span>Live</span>
-                                                        <span>↗</span>
+                                                        <span>Live Site</span>
+                                                        <span>&rarr;</span>
                                                     </a>
                                                 )}
                                             </div>
@@ -544,7 +544,7 @@ export default function SelectedWorkShowcase() {
                                     className="dock-btn-cta sw-qm-btn-full"
                                     onClick={() => setPreviewProject(null)}
                                 >
-                                    <span>View Project</span>
+                                    <span>Project Overview</span>
                                     <span>&rarr;</span>
                                 </Link>
                                 {previewProject.url && (
@@ -554,8 +554,8 @@ export default function SelectedWorkShowcase() {
                                         rel="noreferrer"
                                         className="dock-btn-secondary sw-qm-btn-live"
                                     >
-                                        <span>Live Platform</span>
-                                        <span>↗</span>
+                                        <span>Live System</span>
+                                        <span>&rarr;</span>
                                     </a>
                                 )}
                             </div>

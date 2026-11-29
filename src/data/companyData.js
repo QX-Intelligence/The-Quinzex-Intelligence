@@ -103,9 +103,9 @@ export const auraFeatures = [
         tech: "UI/UX & Design Systems"
     },
     {
-        title: "Applied AI & Data Pipelines",
-        description: "Practical LLM integrations, search workflows, and Python data pipelines designed to automate manual operations.",
-        tech: "AI & Data Engineering"
+        title: "Machine Learning & Data Pipelines",
+        description: "Production ML models, enterprise search architecture, and Python data pipelines engineered to automate complex operations.",
+        tech: "ML & Data Engineering"
     },
     {
         title: "Performance Optimization",

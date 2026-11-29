@@ -65,7 +65,7 @@ const MemberProfile = ({ memberId }) => {
                                     style={{ display: 'inline-flex', alignItems: 'center', gap: '8px' }}
                                 >
                                     <span>Personal Portfolio</span>
-                                    <span style={{ fontSize: '14px' }}>↗</span>
+                                    <span style={{ fontSize: '14px' }}>&rarr;</span>
                                 </a>
                             )}
                         </div>
@@ -89,9 +89,9 @@ const MemberProfile = ({ memberId }) => {
                                                 key={itemIdx}
                                                 style={{
                                                     fontSize: '12px',
-                                                    fontWeight: 500,
+                                                    fontWeight: 600,
                                                     padding: '5px 12px',
-                                                    borderRadius: '999px',
+                                                    borderRadius: '6px',
                                                     background: 'rgba(15, 53, 84, 0.06)',
                                                     color: '#0f3554',
                                                     border: '1px solid rgba(15, 53, 84, 0.12)'

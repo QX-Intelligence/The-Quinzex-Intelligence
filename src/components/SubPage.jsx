@@ -74,19 +74,19 @@ const SubPage = ({ path }) => {
         },
         "/features": {
             title: "Capabilities",
-            tagline: "Practical AI integrations, fast data pipelines, and reliable cloud infrastructure."
+            tagline: "Production machine learning pipelines, distributed systems, and reliable cloud infrastructure."
         },
         "/careers": {
             title: "Careers",
             tagline: "Join our team of engineers building production software for global clients."
         },
         "/startups": {
-            title: "For Startups",
-            tagline: "Dedicated engineering sprints for early-stage and scaling startups."
+            title: "Venture Partnerships",
+            tagline: "Dedicated senior engineering engagements for early-stage and scaling enterprises."
         },
         "/contact": {
-            title: "Start a Conversation",
-            tagline: "Let's discuss your next software project, architecture review, or product launch."
+            title: "Client Inquiries",
+            tagline: "Connect with our engineering team regarding software architecture, system audits, or product delivery."
         },
         "/privacy": {
             title: privacyPolicyData.title,
@@ -156,7 +156,7 @@ const SubPage = ({ path }) => {
                                 </div>
                                 <div className="narrative-right">
                                     <p className="narrative-paragraph">
-                                        We work directly as a focused team of senior specialists rather than layering account managers and junior handoffs. That lets us bring the right expertise to your project — whether it is distributed backend services, a responsive web platform, or custom data and AI workflows — with clear communication and predictable delivery.
+                                        We work directly as a focused team of senior specialists rather than layering account managers and junior handoffs. That lets us bring the right expertise to your project — whether it is distributed backend services, a responsive web platform, or enterprise data and machine learning systems — with clear communication and predictable delivery.
                                     </p>
                                 </div>
                             </div>
@@ -247,9 +247,9 @@ const SubPage = ({ path }) => {
                                                     <Link
                                                         to={`/member/${member.id}`}
                                                         className="dock-btn-cta"
-                                                        style={{ flex: 1, textAlign: 'center', fontSize: '12px', padding: '8px 14px' }}
+                                                        style={{ flex: 1, textAlign: 'center', fontSize: '11px', letterSpacing: '0.1em', padding: '9px 14px' }}
                                                     >
-                                                        View Profile &rarr;
+                                                        Full Biography &rarr;
                                                     </Link>
                                                     {member.portfolioUrl && (
                                                         <a
@@ -260,16 +260,17 @@ const SubPage = ({ path }) => {
                                                                 display: 'inline-flex',
                                                                 alignItems: 'center',
                                                                 justifyContent: 'center',
-                                                                padding: '8px 14px',
-                                                                borderRadius: '999px',
+                                                                padding: '8px 16px',
+                                                                borderRadius: '9999px',
                                                                 background: 'rgba(15, 53, 84, 0.06)',
+                                                                border: '1px solid rgba(15, 53, 84, 0.14)',
                                                                 color: '#0f3554',
-                                                                fontSize: '12px',
+                                                                fontSize: '11.5px',
                                                                 fontWeight: 600,
                                                                 textDecoration: 'none'
                                                             }}
                                                         >
-                                                            Portfolio ↗
+                                                            Portfolio &rarr;
                                                         </a>
                                                     )}
                                                 </div>
@@ -430,7 +431,7 @@ const SubPage = ({ path }) => {
                                                                     { title: "Senior Front-End Engineer", type: "Contract / Remote", desc: "Experienced in React, Next.js, Framer Motion, and building responsive, performance-focused interfaces with strong Core Web Vitals." },
                                                                     { title: "Senior Backend Engineer", type: "Contract / Remote", desc: "Build reliable Java Spring Boot and Node.js services, Redis caching layers, and high-concurrency event streams with Kafka." },
                                                                     { title: "Cloud & DevOps Engineer", type: "Contract / Remote", desc: "Manage automated Kubernetes CI/CD pipelines, zero-downtime deployments, and Terraform infrastructure as code." },
-                                                                    { title: "Data & Applied AI Engineer", type: "Contract / Remote", desc: "Build practical AI workflows, Python NLP pipelines, and real-time analytics dashboards for production systems." }
+                                                                    { title: "Data & Machine Learning Engineer", type: "Contract / Remote", desc: "Architect production ML pipelines, NLP services, and real-time analytics dashboards for enterprise systems." }
                                                                 ].map((role, idx) => (
                                                                         <div key={idx} className="ic-sub-glass-card" style={{ padding: '2rem', display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '1.5rem' }}>
                                                                             <div style={{ maxWidth: '700px' }}>
@@ -447,29 +448,29 @@ const SubPage = ({ path }) => {
                                                                 )}
 
                                                                 {/* ==================================================== */}
-                                                                {/* 8. FOR STARTUPS PAGE                                 */}
+                                                                {/* 8. VENTURE PARTNERSHIPS PAGE                         */}
                                                                 {/* ==================================================== */}
                                                                 {activePath === '/startups' && (
                                                                     <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 280px), 1fr))', gap: '2rem' }}>
                                                                             <div className="ic-sub-glass-card" style={{ padding: '2.5rem' }}>
-                                                                                <div style={{ fontSize: '12px', fontWeight: 700, letterSpacing: '0.12em', textTransform: 'uppercase', color: '#0f3554', marginBottom: '8px' }}>Package 01</div>
-                                                                                <h3 style={{ fontFamily: 'var(--font-main)', fontSize: '1.4rem', fontWeight: 700, color: '#0f3554', marginBottom: '12px' }}>The 4-Week Launch Sprint</h3>
+                                                                                <div style={{ fontSize: '12px', fontWeight: 700, letterSpacing: '0.12em', textTransform: 'uppercase', color: '#0f3554', marginBottom: '8px' }}>Model 01</div>
+                                                                                <h3 style={{ fontFamily: 'var(--font-main)', fontSize: '1.4rem', fontWeight: 700, color: '#0f3554', marginBottom: '12px' }}>Dedicated 4-Week Engineering Engagement</h3>
                                                                                 <p style={{ fontSize: '14px', lineHeight: 1.75, color: '#2a4358', marginBottom: '1.5rem' }}>
-                                                                                    A fast-paced, high-intensity partnership designed to build your flagship digital MVP, establish institutional brand guidelines, and prepare your deck and interactive product for Seed or Series A funding rounds.
+                                                                                    A focused senior engineering engagement structured to deliver your core product platform, formalize system architecture, and establish production readiness ahead of Seed or Series A milestones.
                                                                                 </p>
-                                                                                <a href="mailto:quinzex.intel@gmail.com?subject=Launch%20Sprint" className="dock-btn-cta">
-                                                                                    Inquire About Sprint &rarr;
+                                                                                <a href="mailto:quinzex.intel@gmail.com?subject=Engineering%20Engagement" className="dock-btn-cta">
+                                                                                    Request Engagement Scope &rarr;
                                                                                 </a>
                                                                             </div>
 
                                                                                 <div className="ic-sub-glass-card" style={{ padding: '2.5rem' }}>
-                                                                                    <div style={{ fontSize: '12px', fontWeight: 700, letterSpacing: '0.12em', textTransform: 'uppercase', color: '#0f3554', marginBottom: '8px' }}>Package 02</div>
+                                                                                    <div style={{ fontSize: '12px', fontWeight: 700, letterSpacing: '0.12em', textTransform: 'uppercase', color: '#0f3554', marginBottom: '8px' }}>Model 02</div>
                                                                                     <h3 style={{ fontFamily: 'var(--font-main)', fontSize: '1.4rem', fontWeight: 700, color: '#0f3554', marginBottom: '12px' }}>Equity &amp; Hybrid Partnerships</h3>
                                                                                     <p style={{ fontSize: '14px', lineHeight: 1.75, color: '#2a4358', marginBottom: '1.5rem' }}>
                                                                                         For selected high-potential technology companies, we offer hybrid service agreements combining cash and equity. We deploy our senior architects directly into your team, aligning our upside completely with yours.
                                                                                     </p>
                                                                                     <a href="mailto:quinzex.intel@gmail.com?subject=Equity%20Partnership" className="dock-btn-cta">
-                                                                                        Propose Partnership &rarr;
+                                                                                        Discuss Partnership &rarr;
                                                                                     </a>
                                                                                 </div>
                                                                             </div>

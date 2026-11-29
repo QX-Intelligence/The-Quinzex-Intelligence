@@ -148,7 +148,7 @@ const MontfortPreloaderDesktop = ({
                             }}
                             style={{
                                 fontSize: '34px',
-                                fontWeight: 300,
+                                fontWeight: 600,
                                 letterSpacing: '0.12em',
                                 color: '#0f3554',
                                 display: 'inline-block'
@@ -161,11 +161,11 @@ const MontfortPreloaderDesktop = ({
 
                 <motion.div
                     initial={{ opacity: 0 }}
-                    animate={{ opacity: 0.65 }}
+                    animate={{ opacity: 0.78 }}
                     transition={{ duration: 0.8, delay: 0.6 }}
                     style={{
                         fontSize: '10px',
-                        fontWeight: 500,
+                        fontWeight: 700,
                         letterSpacing: '0.36em',
                         textTransform: 'uppercase',
                         color: '#2d4f6e',
@@ -188,7 +188,7 @@ const MontfortPreloaderDesktop = ({
                         ref={counterRef}
                         style={{
                             fontSize: '64px',
-                            fontWeight: 200,
+                            fontWeight: 500,
                             letterSpacing: '-0.02em',
                             color: '#0f3554',
                             lineHeight: 1
@@ -199,8 +199,8 @@ const MontfortPreloaderDesktop = ({
                     <span
                         style={{
                             fontSize: '16px',
-                            fontWeight: 400,
-                            color: 'rgba(15, 53, 84, 0.45)',
+                            fontWeight: 600,
+                            color: 'rgba(15, 53, 84, 0.55)',
                             letterSpacing: '0.05em'
                         }}
                     >

@@ -106,7 +106,7 @@ const MontfortPreloaderMobile = ({
                         ref={counterRef}
                         style={{
                             fontSize: '64px',
-                            fontWeight: 200,
+                            fontWeight: 500,
                             letterSpacing: '-0.02em',
                             color: '#0f3554',
                             lineHeight: 1
@@ -117,8 +117,8 @@ const MontfortPreloaderMobile = ({
                     <span
                         style={{
                             fontSize: '16px',
-                            fontWeight: 400,
-                            color: 'rgba(15, 53, 84, 0.45)',
+                            fontWeight: 600,
+                            color: 'rgba(15, 53, 84, 0.55)',
                             letterSpacing: '0.05em'
                         }}
                     >

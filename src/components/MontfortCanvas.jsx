@@ -119,7 +119,7 @@ const MontfortCanvas = () => {
                 cachedMaxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
             };
 
-            // Ensure renderer is sized to exact viewport; cap mobile/tablet DPR to 1.0 to avoid fill-rate bottlenecks
+            // Ensure renderer is sized to exact viewport; cap mobile/tablet DPR at 1.5 for crisp visuals without 3x fill-rate bottlenecks
             const updateSize = (forceResize = false) => {
                 const w = window.innerWidth;
                 const h = window.innerHeight;
@@ -129,7 +129,7 @@ const MontfortCanvas = () => {
                 }
                 lastW = w;
                 lastH = h;
-                const dpr = w <= 1024 ? 1 : Math.min(window.devicePixelRatio || 1, 2);
+                const dpr = w <= 1024 ? Math.min(window.devicePixelRatio || 1, 1.5) : Math.min(window.devicePixelRatio || 1, 2);
 
                 if (App.webgl?.renderer) {
                     App.webgl.renderer.setSize(w, h);

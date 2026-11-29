@@ -379,8 +379,8 @@ const Navbar = ({ onOpenMenu }) => {
                                                         <line x1="17.2" y1="16.6" x2="14" y2="13.8" />
                                                     </svg>
                                                     <div className="w-layout-vflex">
-                                                        <div className="link-wrapper"><div className="nav-link-sub-items">AI &amp; Data Systems</div><div className="hover-line"></div></div>
-                                                        <div className="menu-items-detail-text">Applied AI workflows &amp; data pipelines.</div>
+                                                        <div className="link-wrapper"><div className="nav-link-sub-items">Data &amp; Cloud Systems</div><div className="hover-line"></div></div>
+                                                        <div className="menu-items-detail-text">Enterprise data pipelines &amp; cloud platforms.</div>
                                                     </div>
                                                 </Link>
                                             </div>
@@ -459,15 +459,7 @@ const Navbar = ({ onOpenMenu }) => {
                 {/* ── RIGHT: CTA ──────────────────────── */}
                 <div className="dock-right-group" style={{ display: 'flex', alignItems: 'center' }}>
                     <Magnetic href="#form" className="dock-btn-cta">
-                        <span>{isMobile ? 'Chat 👋' : "Let's chat"}</span>
-                        {!isMobile && (
-                            <img
-                                src="https://cdn.prod.website-files.com/673786754d248974527e65b5/673a19276ccbf2bcc1c6be57_hand%20wave.avif"
-                                loading="lazy"
-                                alt=""
-                                style={{ width: '1.1rem', height: '1.1rem' }}
-                            />
-                        )}
+                        <span>{isMobile ? 'Contact' : 'Contact Us'}</span>
                     </Magnetic>
                 </div>
             </div>

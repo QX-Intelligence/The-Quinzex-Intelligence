@@ -212,7 +212,7 @@ const Footer = () => {
                                 <div className="resend-footer-col">
                                     <p className="resend-footer-col-title">Features</p>
                                     <ul className="resend-footer-links-list">
-                                        <li><Link to="/quinzex/" className="resend-footer-link" style={{ color: '#ffffff', fontWeight: 600 }}>Quinzex Platform ↗</Link></li>
+                                        <li><Link to="/quinzex/" className="resend-footer-link" style={{ color: '#ffffff', fontWeight: 600 }}>Quinzex Platform &rarr;</Link></li>
                                         <li><Link to="/services" className="resend-footer-link">Automations</Link></li>
                                         <li><Link to="/services" className="resend-footer-link">Audiences</Link></li>
                                         <li><Link to="/services" className="resend-footer-link">Broadcasts</Link></li>
@@ -227,7 +227,7 @@ const Footer = () => {
                                 <div className="resend-footer-col">
                                     <p className="resend-footer-col-title">Resources</p>
                                     <ul className="resend-footer-links-list">
-                                        <li><Link to="/quinzex/" className="resend-footer-link" style={{ color: '#ffffff', fontWeight: 500 }}>Quinzex App ↗</Link></li>
+                                        <li><Link to="/quinzex/" className="resend-footer-link" style={{ color: '#ffffff', fontWeight: 500 }}>Quinzex Portal &rarr;</Link></li>
                                         <li><Link to="/changelog" className="resend-footer-link">Changelog</Link></li>
                                         <li><Link to="/pricing" className="resend-footer-link">Pricing</Link></li>
                                         <li><Link to="/security" className="resend-footer-link">Security</Link></li>

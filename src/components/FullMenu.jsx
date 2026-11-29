@@ -8,7 +8,7 @@ const PRIMARY_NAV = [
     { num: '03', label: 'Selected Work', path: '/portfolio' },
     { num: '04', label: 'Services', path: '/services' },
     { num: '05', label: 'Our Team', path: '/team' },
-    { num: '06', label: 'Startup Sprints', path: '/startups' },
+    { num: '06', label: 'Venture Partnerships', path: '/startups' },
     { num: '07', label: 'Contact', path: '/contact' },
 ];
 
@@ -133,7 +133,7 @@ const FullMenu = ({ isOpen, onClose }) => {
                                 onClick={onClose} 
                                 className="fullmenu-cta-btn"
                             >
-                                <span>Book Strategy Call</span>
+                                <span>Request Consultation</span>
                                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
                                     <path d="M5 12h14M12 5l7 7-7 7" strokeLinecap="round" strokeLinejoin="round"/>
                                 </svg>
@@ -143,7 +143,7 @@ const FullMenu = ({ isOpen, onClose }) => {
                                 <span>&copy; {new Date().getFullYear()} Quinzex Intelligence Inc.</span>
                                 <span className="footer-dot">&bull;</span>
                                 <a href="/quinzex/" onClick={onClose} className="fullmenu-platform-link">
-                                    Platform Demo ↗
+                                    Platform Overview &rarr;
                                 </a>
                             </div>
                         </footer>

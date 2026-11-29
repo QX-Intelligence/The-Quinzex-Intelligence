@@ -304,14 +304,18 @@ const MontfortSectionsMobile = ({ onScrollToChapter }) => {
                                 <h1 className="colossal-title">QUINZEX</h1>
                             </div>
                             <p className="ic-hero-subtitle">
-                                Software Engineering, Cloud Architecture &amp; Digital Products.
+                                Where Distributed Systems Meet Applied Intelligence.
                             </p>
                             <button
                                 className="ic-btn"
                                 onClick={() => onScrollToChapter?.('WhoWeAre')}
                             >
-                                <span>EXPLORE OUR WORK</span>
-                                <span className="ic-btn-arrow">↗</span>
+                                <span>EXPLORE WORK</span>
+                                <span className="ic-btn-arrow" aria-hidden="true">
+                                    <svg width="12" height="12" viewBox="0 0 16 16" fill="none">
+                                        <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" strokeWidth="1.65" strokeLinecap="round" strokeLinejoin="round" />
+                                    </svg>
+                                </span>
                             </button>
                         </div>
                     </div>
@@ -323,14 +327,18 @@ const MontfortSectionsMobile = ({ onScrollToChapter }) => {
                                 WE BUILD RELIABLE SOFTWARE PLATFORMS FOR GROWING TECHNOLOGY COMPANIES.
                             </h2>
                             <p className="ic-desc">
-                                We partner with engineering and product teams to design, build, and scale web applications, cloud infrastructure, and practical AI integrations.
+                                We partner with engineering and product leaders to architect, build, and scale web platforms, cloud infrastructure, and machine learning systems.
                             </p>
                             <button
                                 className="ic-btn"
                                 onClick={() => onScrollToChapter?.('WhatWeDo')}
                             >
-                                <span>OUR CAPABILITIES</span>
-                                <span className="ic-btn-arrow">↗</span>
+                                <span>CAPABILITIES</span>
+                                <span className="ic-btn-arrow" aria-hidden="true">
+                                    <svg width="12" height="12" viewBox="0 0 16 16" fill="none">
+                                        <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" strokeWidth="1.65" strokeLinecap="round" strokeLinejoin="round" />
+                                    </svg>
+                                </span>
                             </button>
                         </div>
                     </div>
@@ -349,10 +357,10 @@ const MontfortSectionsMobile = ({ onScrollToChapter }) => {
                                 <div className="ic-split-card" ref={capCard0Ref}>
                                     <div>
                                         <div className="ic-split-card-num">01</div>
-                                        <h3 className="ic-split-card-title">APPLIED AI &amp; AUTOMATION</h3>
-                                        <p className="ic-split-card-desc">Practical LLM integrations, automated data pipelines, and intelligent workflows built for production reliability.</p>
+                                        <h3 className="ic-split-card-title">MACHINE LEARNING &amp; DATA</h3>
+                                        <p className="ic-split-card-desc">Production machine learning pipelines, predictive analytics, and automated data workflows built for enterprise reliability.</p>
                                     </div>
-                                    <div className="ic-split-card-arrow">↗</div>
+                                    <div className="ic-split-card-arrow">&rarr;</div>
                                 </div>
 
                                 <div className="ic-split-card" ref={capCard1Ref}>
@@ -361,7 +369,7 @@ const MontfortSectionsMobile = ({ onScrollToChapter }) => {
                                         <h3 className="ic-split-card-title">WEB DEVELOPMENT &amp; 3D</h3>
                                         <p className="ic-split-card-desc">Responsive React and WebGL applications built with clean interfaces, smooth interactions, and fast load times.</p>
                                     </div>
-                                    <div className="ic-split-card-arrow">↗</div>
+                                    <div className="ic-split-card-arrow">&rarr;</div>
                                 </div>
 
                                 <div className="ic-split-card" ref={capCard2Ref}>
@@ -370,7 +378,7 @@ const MontfortSectionsMobile = ({ onScrollToChapter }) => {
                                         <h3 className="ic-split-card-title">PRODUCT STRATEGY &amp; DESIGN</h3>
                                         <p className="ic-split-card-desc">Clear visual identities, structured design systems, and product positioning tailored to your market.</p>
                                     </div>
-                                    <div className="ic-split-card-arrow">↗</div>
+                                    <div className="ic-split-card-arrow">&rarr;</div>
                                 </div>
 
                                 <div className="ic-split-card" ref={capCard3Ref}>
@@ -379,7 +387,7 @@ const MontfortSectionsMobile = ({ onScrollToChapter }) => {
                                         <h3 className="ic-split-card-title">UI/UX &amp; INTERACTION DESIGN</h3>
                                         <p className="ic-split-card-desc">User-centered interface design backed by wireframing, usability testing, and refined motion.</p>
                                     </div>
-                                    <div className="ic-split-card-arrow">↗</div>
+                                    <div className="ic-split-card-arrow">&rarr;</div>
                                 </div>
                             </div>
                         </div>
@@ -390,7 +398,7 @@ const MontfortSectionsMobile = ({ onScrollToChapter }) => {
                         <div className="slide-content-wrap">
                             <div className="ic-work-header-wrap">
                                 <h2 className="ic-title ic-title-work">
-                                    SELECTED WORK &amp; CLIENT CASE STUDIES.
+                                    SELECTED CLIENT ENGAGEMENTS.
                                 </h2>
                                 <p className="ic-desc ic-desc-work">
                                     Production web platforms, data pipelines, and cloud systems delivered for our clients.
@@ -404,7 +412,7 @@ const MontfortSectionsMobile = ({ onScrollToChapter }) => {
                                                 <h3 className="ic-bento-title">Brunst Studios</h3>
                                                 <p className="ic-bento-tags">Creative Agency • Next.js • Turbopack</p>
                                             </div>
-                                            <div className="ic-bento-icon">↗</div>
+                                            <div className="ic-bento-icon">&rarr;</div>
                                         </Link>
 
                                         <Link to="/project/nova-analytics" className="ic-bento-card ic-bento-small">
@@ -412,7 +420,7 @@ const MontfortSectionsMobile = ({ onScrollToChapter }) => {
                                                 <h3 className="ic-bento-title">Nova Analytics</h3>
                                                 <p className="ic-bento-tags">Data &amp; ML • Python • Vue</p>
                                             </div>
-                                            <div className="ic-bento-icon">↗</div>
+                                            <div className="ic-bento-icon">&rarr;</div>
                                         </Link>
 
                                         <Link to="/project/career-vedha" className="ic-bento-card ic-bento-small">
@@ -420,7 +428,7 @@ const MontfortSectionsMobile = ({ onScrollToChapter }) => {
                                                 <h3 className="ic-bento-title">CareerVedha</h3>
                                                 <p className="ic-bento-tags">EdTech • Next.js • WebSockets</p>
                                             </div>
-                                            <div className="ic-bento-icon">↗</div>
+                                            <div className="ic-bento-icon">&rarr;</div>
                                         </Link>
 
                                         <Link to="/project/mh-marble" className="ic-bento-card ic-bento-large">
@@ -428,7 +436,7 @@ const MontfortSectionsMobile = ({ onScrollToChapter }) => {
                                                 <h3 className="ic-bento-title">MH Marble</h3>
                                                 <p className="ic-bento-tags">E-Commerce • React • WebGL</p>
                                             </div>
-                                            <div className="ic-bento-icon">↗</div>
+                                            <div className="ic-bento-icon">&rarr;</div>
                                         </Link>
                                     </div>
 
@@ -438,7 +446,7 @@ const MontfortSectionsMobile = ({ onScrollToChapter }) => {
                                                 <h3 className="ic-bento-title">Nexus Platform</h3>
                                                 <p className="ic-bento-tags">Messaging • Node.js • Redis</p>
                                             </div>
-                                            <div className="ic-bento-icon">↗</div>
+                                            <div className="ic-bento-icon">&rarr;</div>
                                         </Link>
 
                                         <Link to="/project/hrms" className="ic-bento-card ic-bento-large">
@@ -446,7 +454,7 @@ const MontfortSectionsMobile = ({ onScrollToChapter }) => {
                                                 <h3 className="ic-bento-title">HRMS Platform</h3>
                                                 <p className="ic-bento-tags">Enterprise • Java • Spring Boot</p>
                                             </div>
-                                            <div className="ic-bento-icon">↗</div>
+                                            <div className="ic-bento-icon">&rarr;</div>
                                         </Link>
                                     </div>
                                 </div>
@@ -461,48 +469,48 @@ const MontfortSectionsMobile = ({ onScrollToChapter }) => {
                                 THE CORE TEAM BEHIND QUINZEX.
                             </h2>
                             <p className="ic-desc" style={{ maxWidth: '640px' }}>
-                                Dedicated engineers specializing in full-stack architecture, AI workflows, distributed backend, and cloud infrastructure.
+                                Principal engineers specializing in full-stack architecture, machine learning systems, distributed backends, and cloud infrastructure.
                             </p>
 
                             <div className="ic-team-parallax-wrap">
                                 <Link to="/member/chaitanya-kumar" className="ic-team-parallax-card" ref={teamCard0Ref}>
                                     <div className="ic-team-card-top">
                                         <div className="ic-team-monogram">C</div>
-                                        <span className="ic-team-arrow">↗</span>
+                                        <span className="ic-team-arrow">&rarr;</span>
                                     </div>
                                     <div className="ic-team-content">
                                         <h3 className="ic-team-name">CHAITANYA KUMAR</h3>
                                         <div className="ic-team-role">Full Stack Developer</div>
                                         <p className="ic-team-desc">
-                                            Specializing in MERN Stack, Next.js, and luxury UI/UX. Transforming bespoke aesthetics into scalable, high-performance web applications.
+                                            Specializing in MERN Stack, Next.js, and bespoke UI architecture. Transforming design systems into scalable, high-performance web applications.
                                         </p>
                                     </div>
                                     <div className="ic-team-action">
-                                        <span className="ic-team-view-profile">VIEW PROFILE ↗</span>
+                                        <span className="ic-team-view-profile">Full Profile &rarr;</span>
                                     </div>
                                 </Link>
 
                                 <Link to="/member/sri-sai-praveen" className="ic-team-parallax-card" ref={teamCard1Ref}>
                                     <div className="ic-team-card-top">
                                         <div className="ic-team-monogram">K</div>
-                                        <span className="ic-team-arrow">↗</span>
+                                        <span className="ic-team-arrow">&rarr;</span>
                                     </div>
                                     <div className="ic-team-content">
                                         <h3 className="ic-team-name">KATTA SRI SAI PRAVEEN</h3>
-                                        <div className="ic-team-role">Backend, AI &amp; Data Engineer</div>
+                                        <div className="ic-team-role">Backend, ML &amp; Data Engineer</div>
                                         <p className="ic-team-desc">
-                                            Python, Django/Flask microservices, machine learning, computer vision, and LangChain/LangGraph engineer building scalable APIs and AI pipelines.
+                                            Python, Django/Flask microservices, machine learning, and computer vision engineer building resilient APIs and enterprise data pipelines.
                                         </p>
                                     </div>
                                     <div className="ic-team-action">
-                                        <span className="ic-team-view-profile">VIEW PROFILE ↗</span>
+                                        <span className="ic-team-view-profile">Full Profile &rarr;</span>
                                     </div>
                                 </Link>
 
                                 <Link to="/member/akhil-malisetty" className="ic-team-parallax-card" ref={teamCard2Ref}>
                                     <div className="ic-team-card-top">
                                         <div className="ic-team-monogram">A</div>
-                                        <span className="ic-team-arrow">↗</span>
+                                        <span className="ic-team-arrow">&rarr;</span>
                                     </div>
                                     <div className="ic-team-content">
                                         <h3 className="ic-team-name">AKHIL MALISETTY</h3>
@@ -512,14 +520,14 @@ const MontfortSectionsMobile = ({ onScrollToChapter }) => {
                                         </p>
                                     </div>
                                     <div className="ic-team-action">
-                                        <span className="ic-team-view-profile">VIEW PROFILE ↗</span>
+                                        <span className="ic-team-view-profile">Full Profile &rarr;</span>
                                     </div>
                                 </Link>
 
                                 <Link to="/member/siva-chandrasekhar" className="ic-team-parallax-card" ref={teamCard3Ref}>
                                     <div className="ic-team-card-top">
                                         <div className="ic-team-monogram">S</div>
-                                        <span className="ic-team-arrow">↗</span>
+                                        <span className="ic-team-arrow">&rarr;</span>
                                     </div>
                                     <div className="ic-team-content">
                                         <h3 className="ic-team-name">SIVA CHANDRASEKHAR JAVVADI</h3>
@@ -529,7 +537,7 @@ const MontfortSectionsMobile = ({ onScrollToChapter }) => {
                                         </p>
                                     </div>
                                     <div className="ic-team-action">
-                                        <span className="ic-team-view-profile">VIEW PROFILE ↗</span>
+                                        <span className="ic-team-view-profile">Full Profile &rarr;</span>
                                     </div>
                                 </Link>
                             </div>

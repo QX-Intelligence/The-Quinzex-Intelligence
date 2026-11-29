@@ -64,7 +64,7 @@ const ProjectDetail = ({ projectId }) => {
                                 className="dock-btn-cta"
                                 style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', padding: '10px 24px' }}
                             >
-                                <span>Visit Live Platform</span>
+                                <span>View Live System</span>
                                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
                                     <line x1="7" y1="17" x2="17" y2="7"></line>
                                     <polyline points="7 7 17 7 17 17"></polyline>
@@ -72,7 +72,7 @@ const ProjectDetail = ({ projectId }) => {
                             </a>
                         )}
                         <a href="#narrative" className="dock-btn-secondary" style={{ display: 'inline-flex', alignItems: 'center', gap: '8px' }}>
-                            <span>Read Case Study</span>
+                            <span>Technical Overview</span>
                             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
                                 <line x1="12" y1="5" x2="12" y2="19"></line>
                                 <polyline points="19 12 12 19 5 12"></polyline>

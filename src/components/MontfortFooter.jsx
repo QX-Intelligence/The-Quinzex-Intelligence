@@ -43,7 +43,7 @@ const MontfortFooter = ({ onScrollToChapter }) => {
                                 <span className="ic-footer-card-name">QUINZEX</span>
                             </div>
                             <p className="ic-footer-card-desc">
-                                Quinzex designs and builds scalable web applications, cloud infrastructure, and applied AI workflows.
+                                Quinzex designs and builds scalable web applications, cloud infrastructure, and enterprise data systems.
                             </p>
                             <div className="ic-footer-social-row">
                                 <a 
@@ -125,7 +125,7 @@ const MontfortFooter = ({ onScrollToChapter }) => {
 
                             <div className="ic-footer-column">
                                 <span className="ic-footer-col-title">Resources</span>
-                                <a href="https://cal.com/quinzex/discovery" target="_blank" rel="noopener noreferrer">Discovery Call</a>
+                                <a href="https://cal.com/quinzex/discovery" target="_blank" rel="noopener noreferrer">Consultation</a>
                                 <a href="#form" onClick={(e) => {
                                     e.preventDefault();
                                     const isHomePage = typeof window !== 'undefined' && (window.location.pathname === '/' || window.location.pathname === '');
@@ -135,7 +135,7 @@ const MontfortFooter = ({ onScrollToChapter }) => {
                                     } else {
                                         navigate('/contact');
                                     }
-                                }}>Start Project</a>
+                                }}>Client Inquiries</a>
                                 <a href="mailto:quinzex.intel@gmail.com">Architecture Audits</a>
                                 <a href="mailto:quinzex.intel@gmail.com">Documentation</a>
                             </div>

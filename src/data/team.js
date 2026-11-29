@@ -29,14 +29,14 @@ export const teamMembers = [
     {
         id: 'sri-sai-praveen',
         name: 'Katta Sri Sai Praveen',
-        role: 'Backend, AI & Data Engineer',
-        subtitle: 'Python · Django · LLMs & AI Agents · Machine Learning',
-        description: 'Computer Science engineer specializing in Python, Django/Flask microservices, machine learning, computer vision, and LLM-powered workflows. Building scalable APIs, applied AI pipelines, and interactive analytics dashboards backed by SQL, Redis, and AWS S3.',
+        role: 'Backend, ML & Data Engineer',
+        subtitle: 'Python · Django · Machine Learning · Microservices',
+        description: 'Computer Science engineer specializing in Python, Django/Flask microservices, machine learning, computer vision, and distributed APIs. Building scalable data pipelines and analytics platforms backed by SQL, Redis, and AWS S3.',
         portfolioUrl: 'https://69326c54e8aec728a1540bf7--celadon-zuccutto-a71c25.netlify.app/',
         image: '/assets/team/sri-sai-praveen.jpg',
         skills: [
             { category: 'Languages & Backend', items: ['Python', 'SQL', 'Django', 'Django REST Framework', 'Flask', 'Microservices'] },
-            { category: 'Generative AI & LLMs', items: ['LLMs', 'AI Agents', 'LangChain', 'LangGraph', 'Prompt Engineering', 'Google Gemini API', 'Stable Diffusion'] },
+            { category: 'Intelligence & Automation', items: ['LLMs', 'LangChain', 'LangGraph', 'Prompt Engineering', 'Google Gemini API', 'Stable Diffusion'] },
             { category: 'Machine Learning & Vision', items: ['Machine Learning', 'Deep Learning', 'NLP', 'Computer Vision', 'OpenCV', 'Scikit-learn', 'XGBoost', 'LightGBM', 'Random Forest'] },
             { category: 'Data & Visualization', items: ['Pandas', 'NumPy', 'SciPy', 'Streamlit', 'Matplotlib', 'Seaborn', 'Plotly'] },
             { category: 'Databases, Cloud & DevOps', items: ['MySQL', 'PostgreSQL', 'Oracle', 'Redis', 'AWS S3', 'Git', 'GitHub', 'CI/CD'] }

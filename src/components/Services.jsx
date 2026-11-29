@@ -35,9 +35,9 @@ const Services = () => {
             href: "/services/branding" 
         },
         { 
-            name: "AI Solutions", 
-            description: "Deploying production-grade machine learning pipelines, LLM fine-tuning, and task automation.", 
-            tags: ["LLM Agents", "Data Pipelines", "API integrations"], 
+            name: "Data & ML Systems", 
+            description: "Deploying production-grade machine learning pipelines, predictive models, and process automation.", 
+            tags: ["ML Engineering", "Data Pipelines", "API Integrations"], 
             href: "/services/ai-solutions" 
         },
         { 
